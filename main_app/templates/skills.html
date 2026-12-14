@@ -6,7 +6,15 @@
     <div class="skill-grid">
       {% for skill in skills %}
         <article class="skill-card">
-          <span class="skill-icon {{ skill.icon_class }}">{% if skill.icon_class == 'gh' %}<i class="bi bi-github"></i>{% else %}{{ skill.icon_label }}{% endif %}</span>
+          <span class="skill-icon {{ skill.icon_class }}">
+            {% if skill.icon_image %}
+              <img src="{{ skill.icon_image.url }}" alt="{{ skill.name }} logo" loading="lazy">
+            {% elif skill.icon_class == 'gh' %}
+              <i class="bi bi-github"></i>
+            {% else %}
+              {{ skill.icon_label }}
+            {% endif %}
+          </span>
           <h3>{{ skill.name }}</h3>
         </article>
       {% empty %}

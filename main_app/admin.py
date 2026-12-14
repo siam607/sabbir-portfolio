@@ -108,7 +108,7 @@ class FocusAreaAdmin(admin.ModelAdmin):
 
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
-    list_display = ('name', 'icon_label', 'icon_class', 'sort_order', 'is_published')
+    list_display = ('name', 'icon_image', 'icon_label', 'icon_class', 'sort_order', 'is_published')
     list_editable = ('sort_order', 'is_published')
     search_fields = ('name',)
     ordering = ('sort_order',)

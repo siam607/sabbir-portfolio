@@ -62,6 +62,17 @@ class HomePageTests(TestCase):
 
         self.assertContains(response, 'src="/media/portfolio/payments/custom-bkash.svg"')
 
+    def test_uploaded_skill_logo_replaces_its_text_icon(self):
+        skill = Skill.objects.get(name='Python')
+        skill.icon_image = 'portfolio/skills/python.png'
+        skill.save()
+
+        response = self.client.get('/')
+
+        self.assertContains(response, 'src="/media/portfolio/skills/python.png"')
+        self.assertContains(response, 'alt="Python logo"')
+        self.assertNotContains(response, '>Py</span>')
+
     def test_homepage_reflects_admin_content_changes(self):
         profile = PortfolioProfile.objects.get(key='main')
         profile.hero_tagline = 'Updated from the dashboard.'
@@ -211,6 +222,20 @@ class AdminPanelTests(TestCase):
         self.assertContains(response, 'bKash')
         self.assertEqual(add_response.status_code, 200)
         self.assertContains(add_response, 'static_path')
+
+    def test_skill_admin_has_a_logo_upload_field(self):
+        admin_user = get_user_model().objects.create_superuser(
+            username='admin',
+            email='admin@example.com',
+            password='test-password',
+        )
+        self.client.force_login(admin_user)
+
+        response = self.client.get('/admin/main_app/skill/add/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="icon_image"')
+        self.assertContains(response, 'Upload a logo image')
 
 
 class ContactMessageTests(TestCase):

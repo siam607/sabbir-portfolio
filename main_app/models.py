@@ -123,6 +123,11 @@ class FocusArea(models.Model):
 
 class Skill(models.Model):
     name = models.CharField(max_length=80)
+    icon_image = models.ImageField(
+        upload_to='portfolio/skills/',
+        blank=True,
+        help_text='Upload a logo image to use instead of the text or built-in icon.',
+    )
     icon_label = models.CharField(max_length=16, blank=True)
     icon_class = models.CharField(max_length=40, default='python')
     sort_order = models.PositiveSmallIntegerField(default=0)

@@ -270,6 +270,7 @@ h2 { font-size: clamp(26px, 5vw, 36px); font-weight: 800; line-height: 1.15; mar
   border: 1px solid rgba(255, 146, 46, 0.25);
   position: relative; z-index: 1;
 }
+.skill-card .skill-icon img { width: 24px; height: 24px; object-fit: contain; }
 .skill-card h3 { position: relative; z-index: 1; margin: 0; font-size: 13px; font-weight: 700; line-height: 1.4; }
 
 /* Projects */
