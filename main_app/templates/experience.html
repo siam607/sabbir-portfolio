@@ -1,0 +1,48 @@
+<section class="experience-section section-wrap" id="experience">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span></span><div><h2>{{ profile.experience_heading }}</h2><p>My professional journey</p></div><span></span>
+    </div>
+    <div class="row g-3">
+      {% for experience in experiences %}
+        <div class="col-lg-4 col-md-6">
+          <article class="experience-card h-100">
+            <div class="experience-card-top">
+              <span class="timeline-icon"><i class="bi bi-briefcase-fill"></i></span>
+              <span class="experience-type"><i class="bi bi-geo-alt"></i> {{ experience.get_work_type_display }}</span>
+            </div>
+            <p class="experience-date"><i class="bi bi-calendar3"></i> {{ experience.start_date|date:"j F Y" }} – {% if experience.end_date %}{{ experience.end_date|date:"j F Y" }}{% else %}Present{% endif %}</p>
+            <h3>{{ experience.title }}</h3>
+            <p class="experience-organization">{{ experience.organization }}{% if experience.location %} <span>·</span> {{ experience.location }}{% endif %}</p>
+            <div class="experience-divider"></div>
+            <p class="timeline-desc">{{ experience.description }}</p>
+          </article>
+        </div>
+      {% empty %}
+        <div class="col-12"><p class="muted-copy text-center">Experience will be added soon.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="middle-section section-wrap">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-lg-6 middle-column services-column">
+        <div class="section-kicker">{{ profile.services_summary_heading }}</div><p class="muted-copy">{{ profile.services_summary_subheading }}</p>
+        <div class="service-grid">
+          {% for service in featured_services %}
+            <div class="service-card"><i class="{{ service.icon_class }}"></i><span>{{ service.summary_title|default:service.title }}</span></div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-6 middle-column github-column">
+        <div class="section-kicker">GitHub Activity</div><p class="muted-copy">My GitHub Contributions</p>
+        {% if profile.github_url %}
+          <div class="github-profile"><i class="bi bi-github github-big"></i><div><small>Follow me on GitHub</small><h3>{{ profile.github_username }}</h3><a href="{{ profile.github_url }}" target="_blank" rel="noreferrer" class="btn btn-gradient btn-sm">Visit Profile <i class="bi bi-arrow-right"></i></a></div></div>
+        {% endif %}
+        <div class="contribution-grid" aria-label="Decorative contribution grid"></div>
+      </div>
+    </div>
+  </div>
+</section>

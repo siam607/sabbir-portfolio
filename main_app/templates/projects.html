@@ -1,0 +1,43 @@
+<section class="projects-section section-wrap" id="projects">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span></span><div><h2>{{ profile.projects_heading }}</h2><p>{{ profile.projects_subheading }}</p></div><span></span>
+    </div>
+    <div class="row g-3">
+      {% for project in projects %}
+        <div class="col-lg-4 col-md-6">
+          <article class="project-card reveal">
+            <div class="project-thumb {{ project.visual_style }}-thumb">
+              {% if project.image %}
+                <img class="project-upload-image" src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.title }}">
+              {% elif project.visual_style == 'passport' %}
+                <div class="mini-window"><b>AMAR PASSPORT</b><div class="mini-bars"><i></i><i></i><i></i></div><div class="mini-check">✓</div></div>
+              {% elif project.visual_style == 'agent' %}
+                <div class="agent-ui"><div class="agent-orb">AI</div><div class="agent-lines"><i></i><i></i><i></i></div></div>
+              {% elif project.visual_style == 'web' %}
+                <div class="browser-card"><div class="browser-top"><i></i><i></i><i></i></div><div class="browser-content"><b>Web Application</b><span></span><span></span><span></span></div></div>
+              {% else %}
+                <span class="project-placeholder">{{ project.title|slice:":2"|upper }}</span>
+              {% endif %}
+            </div>
+            <div class="project-info">
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.description }}</p>
+              {% if project.technology_tags %}
+                <div class="tags">{% for technology in project.technology_tags %}<span>{{ technology }}</span>{% endfor %}</div>
+              {% endif %}
+              {% if project.details_url or project.github_url %}
+                <div class="project-actions">
+                  {% if project.details_url %}<a href="{{ project.details_url }}" class="small-link" target="_blank" rel="noreferrer">View Details <i class="bi bi-arrow-right"></i></a>{% endif %}
+                  {% if project.github_url %}<a href="{{ project.github_url }}" class="small-outline" target="_blank" rel="noreferrer">GitHub <i class="bi bi-box-arrow-up-right"></i></a>{% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        </div>
+      {% empty %}
+        <div class="col-12"><p class="muted-copy text-center">Projects will be added soon.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

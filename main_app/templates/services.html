@@ -1,0 +1,28 @@
+<section class="services-section section-wrap" id="services">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span></span><div><h2>{{ profile.services_heading }}</h2><p>{{ profile.services_subheading }}</p></div><span></span>
+    </div>
+    <div class="row g-3">
+      {% for service in services %}
+        <div class="col-lg-4 col-md-6">
+          <article class="service-offer-card reveal">
+            <div class="service-offer-icon"><i class="{{ service.icon_class }}"></i></div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            {% if service.price_usd or service.price_bdt %}
+              <div class="service-price">
+                {% if service.price_usd %}<span class="service-price-usd">{{ service.price_usd }}</span>{% endif %}
+                {% if service.price_bdt %}<span class="service-price-bdt">{{ service.price_bdt }} <small>BDT</small></span>{% endif %}
+              </div>
+            {% endif %}
+            <a class="btn btn-gradient" href="https://wa.me/{{ profile.whatsapp_number }}?text={{ service.inquiry_message|urlencode }}" target="_blank" rel="noreferrer">Order via WhatsApp <i class="bi bi-whatsapp"></i></a>
+          </article>
+        </div>
+      {% empty %}
+        <div class="col-12"><p class="muted-copy text-center">Services will be added soon.</p></div>
+      {% endfor %}
+    </div>
+    <p class="service-pricing-note">{{ profile.pricing_note }}</p>
+  </div>
+</section>

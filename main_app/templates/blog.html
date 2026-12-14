@@ -1,0 +1,29 @@
+<section class="blog-section section-wrap" id="blog">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span></span><div><h2>{{ profile.blog_heading }}</h2><p>{{ profile.blog_subheading }}</p></div><span></span>
+    </div>
+    <div class="row g-3">
+    {% for article in articles %}
+      <div class="col-lg-4 col-md-6">
+        <article class="blog-card">
+          {% if article.image %}
+            <img class="blog-upload-image" src="{{ article.image.url }}" alt="{{ article.image_alt|default:article.title }}">
+          {% else %}
+            <div class="blog-art"><i class="bi bi-filetype-py"></i></div>
+          {% endif %}
+          <div>
+            <h3>
+              {% if article.article_url %}<a href="{{ article.article_url }}" target="_blank" rel="noreferrer">{{ article.title }}</a>{% else %}{{ article.title }}{% endif %}
+            </h3>
+            <small>{{ article.category }}{% if article.published_at %} · {{ article.published_at|date:"j M Y" }}{% endif %}</small>
+            <p>{{ article.excerpt }}</p>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12"><p class="muted-copy text-center">Articles will be added soon.</p></div>
+    {% endfor %}
+    </div>
+  </div>
+</section>

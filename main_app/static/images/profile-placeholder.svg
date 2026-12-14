@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08c8ff"/><stop offset="1" stop-color="#8d35ff"/></linearGradient></defs>
+<circle cx="210" cy="150" r="83" fill="#172b52" stroke="url(#g)" stroke-width="5"/>
+<path d="M72 465c8-112 59-174 138-174s130 62 138 174" fill="#172b52" stroke="url(#g)" stroke-width="5"/>
+<circle cx="210" cy="150" r="54" fill="#9fb4d9" opacity=".22"/>
+<path d="M125 466c12-82 40-125 85-125s73 43 85 125" fill="#9fb4d9" opacity=".18"/>
+<text x="210" y="505" text-anchor="middle" fill="#c8dcff" font-family="Arial" font-size="13">Replace with your portrait</text>
+</svg>

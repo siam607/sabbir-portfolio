@@ -1,0 +1,8 @@
+<div class="col-lg-6" id="contact">
+            <div class="section-kicker">{{ profile.contact_form_heading }}</div><p class="muted-copy">{{ profile.contact_form_subheading }}</p>
+            <form class="contact-form" id="contactForm" method="post" action="{% url 'contact_submit' %}">
+              {% csrf_token %}
+              <div class="row g-2"><div class="col-6"><input class="form-control" name="name" placeholder="Your Name" required></div><div class="col-6"><input class="form-control" type="email" name="email" placeholder="Your Email" required></div><div class="col-6"><input class="form-control" name="subject" placeholder="Subject" required></div><div class="col-6"><input class="form-control" name="company" placeholder="Company (optional)"></div><div class="col-12"><textarea class="form-control" name="message" rows="3" placeholder="Your Message..." required></textarea></div><div class="col-12 text-center"><button class="btn btn-gradient" type="submit">Send Message <i class="bi bi-arrow-right"></i></button></div></div>
+              <p class="form-note" id="formNote" role="status">{{ profile.contact_form_note }}</p>
+            </form>
+          </div>

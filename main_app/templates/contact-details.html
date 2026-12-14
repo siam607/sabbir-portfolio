@@ -1,0 +1,19 @@
+<div class="col-lg-6 get-in-touch">
+  <div class="section-kicker">{{ profile.contact_details_heading }}</div>
+  {% if profile.email %}
+    <div class="contact-detail"><i class="bi bi-envelope-fill"></i><div><small>Email</small><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></div></div>
+  {% endif %}
+  {% if profile.phone %}
+    <div class="contact-detail"><i class="bi bi-telephone-fill"></i><div><small>Phone</small><a href="tel:{{ profile.phone_link }}">{{ profile.phone }}</a></div></div>
+  {% endif %}
+  {% if profile.whatsapp_number %}
+    <div class="contact-detail"><i class="bi bi-whatsapp"></i><div><small>WhatsApp</small><a href="https://wa.me/{{ profile.whatsapp_number }}" target="_blank" rel="noreferrer">{{ profile.phone }}</a></div></div>
+  {% endif %}
+  {% if profile.github_url %}
+    <div class="contact-detail"><i class="bi bi-github"></i><div><small>GitHub</small><a href="{{ profile.github_url }}" target="_blank" rel="noreferrer">{{ profile.github_url|cut:"https://" }}</a></div></div>
+  {% endif %}
+  {% if profile.linkedin_url %}
+    <div class="contact-detail"><i class="bi bi-linkedin"></i><div><small>LinkedIn</small><a href="{{ profile.linkedin_url }}" target="_blank" rel="noreferrer">Connect with me</a></div></div>
+  {% endif %}
+  <div class="paper-plane"><i class="bi bi-send-fill"></i></div>
+</div>

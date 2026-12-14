@@ -1,0 +1,93 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+  <div class="admin-dashboard">
+    <header class="admin-dashboard-header">
+      <div class="admin-dashboard-heading">
+        <span class="admin-eyebrow">SABBIR AHMED SIAM <span>/</span> WORKSPACE</span>
+        <h1>Manage your website</h1>
+        <p>Choose a section to update your portfolio content.</p>
+      </div>
+      <div class="admin-dashboard-tools">
+        <div class="admin-user-chip">
+          <span class="admin-user-avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span>
+          <span><small>Signed in as</small><strong>{{ user.get_short_name|default:user.username }}</strong></span>
+        </div>
+        <a class="admin-primary-action" href="{% url 'admin:main_app_portfolioprofile_change' 'main' %}">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+          Edit site profile
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-workspace-main">
+        <section class="admin-workspace-section admin-identity-section" id="site">
+          <div class="admin-workspace-section-heading">
+            <div><span class="admin-eyebrow">01 / WEBSITE</span><h2>Site identity &amp; appearance</h2></div>
+            <a href="{% url 'admin:main_app_portfolioprofile_change' 'main' %}">Edit profile <span aria-hidden="true">→</span></a>
+          </div>
+          <a class="admin-identity-link" href="{% url 'admin:main_app_portfolioprofile_change' 'main' %}">
+            <span class="admin-identity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20v-1.6a6.5 6.5 0 0 1 13 0V20z"/></svg>
+            </span>
+            <span><strong>Logo, profile photos &amp; page details</strong><small>Manage your logo, home and about images, text, SEO, social links, and contact details.</small></span>
+            <svg class="admin-identity-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>
+          </a>
+        </section>
+
+        <div class="admin-workspace-sections">
+          <section class="admin-workspace-section" id="portfolio">
+            <div class="admin-workspace-section-heading">
+              <div><span class="admin-eyebrow">02 / SHOWCASE</span><h2>Portfolio</h2></div>
+            </div>
+            <nav class="admin-section-links" aria-label="Portfolio editing links">
+              <a href="{% url 'admin:main_app_project_changelist' %}"><span class="admin-link-icon" aria-hidden="true">01</span><span><strong>Projects</strong><small>Details, images &amp; links</small></span><span aria-hidden="true">↗</span></a>
+              <a href="{% url 'admin:main_app_skill_changelist' %}"><span class="admin-link-icon" aria-hidden="true">02</span><span><strong>Skills</strong><small>Expertise &amp; ordering</small></span><span aria-hidden="true">↗</span></a>
+              <a href="{% url 'admin:main_app_focusarea_changelist' %}"><span class="admin-link-icon" aria-hidden="true">03</span><span><strong>Focus areas</strong><small>Featured specialties</small></span><span aria-hidden="true">↗</span></a>
+              <a href="{% url 'admin:main_app_experience_changelist' %}"><span class="admin-link-icon" aria-hidden="true">04</span><span><strong>Experience</strong><small>Roles, organizations &amp; dates</small></span><span aria-hidden="true">↗</span></a>
+            </nav>
+          </section>
+
+          <section class="admin-workspace-section" id="business">
+            <div class="admin-workspace-section-heading">
+              <div><span class="admin-eyebrow">03 / BUSINESS</span><h2>Services &amp; pricing</h2></div>
+            </div>
+            <nav class="admin-section-links" aria-label="Business editing links">
+              <a href="{% url 'admin:main_app_serviceoffer_changelist' %}"><span class="admin-link-icon" aria-hidden="true">05</span><span><strong>Services</strong><small>Descriptions, prices &amp; inquiry details</small></span><span aria-hidden="true">↗</span></a>
+              <a href="{% url 'admin:main_app_paymentoption_changelist' %}"><span class="admin-link-icon" aria-hidden="true">06</span><span><strong>Payment options</strong><small>Logos, order &amp; visibility</small></span><span aria-hidden="true">↗</span></a>
+            </nav>
+          </section>
+
+          <section class="admin-workspace-section" id="content-media">
+            <div class="admin-workspace-section-heading">
+              <div><span class="admin-eyebrow">04 / PUBLISH</span><h2>Content &amp; media</h2></div>
+            </div>
+            <nav class="admin-section-links" aria-label="Content editing links">
+              <a href="{% url 'admin:main_app_blogarticle_changelist' %}"><span class="admin-link-icon" aria-hidden="true">07</span><span><strong>Blog &amp; articles</strong><small>Copy, cover images &amp; links</small></span><span aria-hidden="true">↗</span></a>
+              <a href="{% url 'admin:main_app_portfoliogalleryimage_changelist' %}"><span class="admin-link-icon" aria-hidden="true">08</span><span><strong>Gallery images</strong><small>Upload, caption &amp; order photos</small></span><span aria-hidden="true">↗</span></a>
+            </nav>
+          </section>
+
+          <section class="admin-workspace-section" id="inbox">
+            <div class="admin-workspace-section-heading">
+              <div><span class="admin-eyebrow">05 / INBOX</span><h2>Contact messages</h2></div>
+            </div>
+            <nav class="admin-section-links" aria-label="Inbox editing links">
+              <a href="{% url 'admin:main_app_contactmessage_changelist' %}"><span class="admin-link-icon" aria-hidden="true">09</span><span><strong>Visitor enquiries</strong><small>Read and search submitted messages</small></span><span aria-hidden="true">↗</span></a>
+            </nav>
+          </section>
+        </div>
+
+        <details class="admin-system-tools">
+          <summary>Show all administration tools</summary>
+          <div class="admin-app-list">
+            {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+          </div>
+        </details>
+    </div>
+  </div>
+{% endblock %}

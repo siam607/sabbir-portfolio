@@ -1,0 +1,42 @@
+{% load static %}
+<section class="hero-section section-wrap" id="home">
+      <div class="container">
+        <div class="row align-items-center g-4 min-vh-hero">
+          <div class="col-lg-7 hero-copy reveal">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> {{ profile.hero_greeting }} <span class="wave">👋</span></p>
+            <h1>{{ profile.hero_name }} <span class="gradient-text">{{ profile.hero_highlight }}</span></h1>
+            <h2 class="hero-role"><span class="role-primary">{{ profile.hero_role_prefix }}</span><span class="text role-rotator gradient-text" data-roles="{{ profile.hero_roles }}">{{ profile.hero_default_role }}</span></h2>
+            <h3 class="hero-tagline">{{ profile.hero_tagline }}</h3>
+            <p class="hero-description">{{ profile.hero_description }}</p>
+            <div class="hero-focus" aria-label="Areas of focus">
+              {% for area in focus_areas %}
+                <span><i class="{{ area.icon_class }}"></i> {{ area.label }}</span>
+              {% endfor %}
+            </div>
+            <div class="hero-buttons">
+              <a class="btn btn-gradient" href="#projects">View Projects <i class="bi bi-arrow-right"></i></a>
+              <a class="btn btn-outline-glow" href="#contact">Contact Me <i class="bi bi-envelope"></i></a>
+              <a class="btn btn-outline-glow" href="{% if profile.cv_file %}{{ profile.cv_file.url }}{% else %}{% static profile.cv_static_path %}{% endif %}" download>Download CV <i class="bi bi-download"></i></a>
+            </div>
+            <div class="social-row">
+              {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>{% endif %}
+              {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>{% endif %}
+              {% if profile.email %}<a href="mailto:{{ profile.email }}" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>{% endif %}
+              <span class="social-divider"></span><span class="connect-text">Let's connect!</span>
+            </div>
+          </div>
+          <div class="col-lg-5 hero-visual reveal">
+            <div class="orbit orbit-a" aria-hidden="true"></div><div class="orbit orbit-b" aria-hidden="true"></div>
+            <div class="code-float"><i class="bi bi-code-slash"></i></div>
+            <div class="hero-photo-frame">
+              {% if profile.hero_image %}
+                <img src="{{ profile.hero_image.url }}" alt="{{ profile.hero_image_alt }}">
+              {% else %}
+                <img src="{% static profile.hero_image_static_path %}" alt="{{ profile.hero_image_alt }}">
+              {% endif %}
+            </div>
+            <div class="visual-dot dot-a"></div><div class="visual-dot dot-b"></div>
+          </div>
+        </div>
+      </div>
+    </section>

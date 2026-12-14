@@ -1,0 +1,31 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home" aria-label="{{ profile.full_name }} home">
+        {% if profile.logo_image %}
+          <img class="brand-logo" src="{{ profile.logo_image.url }}" alt="{{ profile.full_name }} — {{ profile.professional_title }}">
+        {% else %}
+          <img class="brand-logo" src="{% static profile.logo_static_path %}" alt="{{ profile.full_name }} — {{ profile.professional_title }}">
+        {% endif %}
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme"><i class="bi bi-sun-fill"></i></button>
+          <a class="btn btn-gradient btn-sm" href="{% if profile.cv_file %}{{ profile.cv_file.url }}{% else %}{% static profile.cv_static_path %}{% endif %}" download>Download CV <i class="bi bi-download ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>

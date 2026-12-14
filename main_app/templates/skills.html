@@ -1,0 +1,17 @@
+<section class="skills-section section-wrap" id="skills">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span></span><div><h2>Technical Skills</h2><p>Technologies I work with</p></div><span></span>
+    </div>
+    <div class="skill-grid">
+      {% for skill in skills %}
+        <article class="skill-card">
+          <span class="skill-icon {{ skill.icon_class }}">{% if skill.icon_class == 'gh' %}<i class="bi bi-github"></i>{% else %}{{ skill.icon_label }}{% endif %}</span>
+          <h3>{{ skill.name }}</h3>
+        </article>
+      {% empty %}
+        <p class="muted-copy">Skills will be added soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>

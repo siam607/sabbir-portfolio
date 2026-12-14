@@ -1,0 +1,35 @@
+{% load static %}
+<section class="about-section section-wrap" id="about">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span></span><div><h2>About Me</h2><p>{{ profile.about_heading }} {{ profile.about_highlight }}</p></div><span></span>
+    </div>
+    <div class="row g-3 align-items-stretch about-content">
+      <div class="col-lg-5">
+        <article class="about-panel about-copy-card">
+          <div class="section-kicker">Who I Am</div>
+          <p class="muted-copy">{{ profile.about_description }}</p>
+          <a href="#contact" class="text-link">Learn More <i class="bi bi-arrow-right"></i></a>
+        </article>
+      </div>
+      <div class="col-lg-7">
+        <div class="about-gallery{% if not gallery_images %} about-gallery-empty{% endif %}" aria-label="About me photo gallery">
+          <figure class="about-gallery-photo about-gallery-feature">
+            {% if profile.about_image %}
+              <img src="{{ profile.about_image.url }}" alt="{{ profile.about_image_alt }}">
+            {% else %}
+              <img src="{% static profile.about_image_static_path %}" alt="{{ profile.about_image_alt }}">
+            {% endif %}
+            <figcaption><i class="bi bi-code-slash"></i> {{ profile.about_image_caption }}</figcaption>
+          </figure>
+          {% for gallery_image in gallery_images|slice:":3" %}
+            <figure class="about-gallery-photo">
+              <img src="{{ gallery_image.image.url }}" alt="{{ gallery_image.image_alt|default:gallery_image.caption }}">
+              {% if gallery_image.caption %}<figcaption>{{ gallery_image.caption }}</figcaption>{% endif %}
+            </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
