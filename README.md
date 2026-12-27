@@ -1,52 +1,106 @@
-# Siam Portfolio Frontend
+# Md. Sabbir Ahmed Siam — Developer Portfolio
 
-A responsive dark-themed portfolio frontend based on the approved visual mockup.
+A responsive, Django-powered portfolio website for showcasing software development and AI/ML work. Portfolio content is managed through a custom Django admin panel, so key sections can be updated without editing templates.
 
-## Run locally
-1. Install dependencies: `python -m pip install -r requirements.txt`.
-2. From the `sabbir_portfolio` directory, run `python manage.py migrate`.
-3. Set `GEMINI_API_KEY` in the environment to enable the chat. Never put the key in HTML/JavaScript or commit it.
-4. Run `python manage.py runserver` and visit `http://127.0.0.1:8000`.
+## Features
 
-The contact form saves messages to the Django database. The chat uses Django's `/api/chat/` endpoint to call Gemini; the API key remains server-side. Chat requests are limited to 500 characters and have a basic per-IP rate limit. The default local-memory cache is not shared across multiple production workers; configure a shared cache and secret environment variables for production.
+- Responsive portfolio sections for the profile, skills, projects, services, experience, articles, and contact information.
+- Django admin tools for managing portfolio content, visibility, and display order.
+- Image uploads for portfolio media, including individual skill logos.
+- Contact form with server-side validation, saved enquiries, and basic per-IP rate limiting.
+- Editable site identity, SEO metadata, profile details, and social links.
+- SQLite for local development; Bootstrap, Bootstrap Icons, and Google Fonts are loaded from CDNs.
 
-On Windows PowerShell, set the key for the current terminal session with `$env:GEMINI_API_KEY = "your-key"` before starting Django. Do not save an actual key in the project.
+## Technology
 
-## Replace these placeholders
-- `sabbir_portfolio/main_app/static/images/profile-placeholder.svg`: replace with your professional portrait and update its path in the template.
-- `sabbir_portfolio/main_app/static/files/Md. Sabbir Ahmed Siam_CV.pdf`: the CV PDF is included and linked from the Download CV buttons.
-- Project card links `href="#"`: add verified GitHub repository and live demo URLs.
-- Project descriptions and technology tags: verify and edit to match the actual projects.
+- Python 3.10+
+- Django 5.2+
+- SQLite
+- Pillow
+- HTML, CSS, and JavaScript
 
-## Django integration notes
-The frontend assets are stored in `sabbir_portfolio/main_app/static/`. The templates use a shared `base.html` and keep each section file directly inside `main_app/templates/`. Contact messages are stored in SQLite; no custom admin panel is included.
-- The contribution grid is decorative, not live GitHub contribution data.
+## Getting started
 
-Bootstrap, Bootstrap Icons, and Google Fonts are loaded from CDNs and need an internet connection.
+### Prerequisites
+
+- Python 3.10 or newer
+- pip
+- An internet connection for the frontend libraries and fonts loaded from CDNs
+
+### Windows PowerShell
+
+From the repository root—the directory containing `manage.py`—run:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) to view the site.
+
+### macOS or Linux
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+## Admin panel
+
+Create an administrator account, then start the development server:
+
+```bash
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Sign in at [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/). The dashboard provides tools for editing the site profile, skills, projects, services, experience, articles, gallery, payment options, and contact enquiries.
+
+To add a skill logo, open **Skills**, create or edit a skill, and upload an image in the **Icon image** field. If no image is uploaded, the skill's existing text or built-in icon is shown.
+
+## Contact form
+
+The public form submits to `POST /contact/submit/`. Valid enquiries are stored in the database. Invalid submissions receive a validation response, and the endpoint applies a basic limit of five requests per IP address per minute.
+
+## Run tests
+
+```bash
+python manage.py test main_app
+```
 
 ## Project structure
+
 ```text
-sabbir_portfolio/
+.
 ├── manage.py
-└── main_app/
-    ├── templates/
-    │   ├── base.html
-    │   ├── index.html
-    │   ├── home.html
-    │   ├── about.html
-    │   ├── contact.html
-    │   ├── projects.html
-    │   ├── services.html
-    │   ├── experience.html
-    │   └── ...
-    └── static/
-        ├── css/
-        │   └── style.css
-        ├── files/
-        │   └── Md. Sabbir Ahmed Siam_CV.pdf
-        ├── images/
-        │   ├── payments/
-        │   └── ...
-        └── js/
-            └── main.js
+├── requirements.txt
+├── main_app/
+│   ├── migrations/
+│   ├── static/
+│   │   ├── css/
+│   │   ├── files/
+│   │   ├── images/
+│   │   └── js/
+│   ├── templates/
+│   │   └── admin/
+│   ├── admin.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── media/                 # Uploaded portfolio media
+└── sabbir_portfolio/      # Django project settings and URL configuration
 ```
+
+## Production deployment
+
+The included settings are intended for local development. Before deploying, configure a secure secret key, disable debug mode, set allowed hosts, use a production-ready database and shared cache, and configure static and uploaded-media hosting. Do not commit credentials or production secrets.
